@@ -20,6 +20,13 @@ SECRET_KEYS = ("printhost_apikey", "printhost_password", "printhost_user")
 
 
 def profile_dir():
+    # Orca keeps old account folders around; the active one is "preset_folder" in OrcaSlicer.conf
+    # (not plain JSON - a checksum follows it).
+    conf = ORCA_USER.parent / "OrcaSlicer.conf"
+    if conf.exists():
+        m = re.search(r'"preset_folder"\s*:\s*"([^"]+)"', conf.read_text(encoding="utf-8", errors="replace"))
+        if m and (ORCA_USER / m.group(1)).is_dir():
+            return ORCA_USER / m.group(1)
     dirs = [d for d in ORCA_USER.iterdir() if d.is_dir() and d.name != "default"]
     if len(dirs) != 1:
         raise SystemExit(f"expected one Orca user dir in {ORCA_USER}, found {[d.name for d in dirs]}")

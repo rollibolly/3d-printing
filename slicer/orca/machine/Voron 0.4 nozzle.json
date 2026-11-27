@@ -1,17 +1,19 @@
 {
-    "from": "User",
-    "inherits": "Voron Voron 2.4 350 0.4 nozzle",
-    "machine_start_gcode": "M104 S0 ; Stops OrcaSlicer from sending temp waits separately\nM140 S0\nPRINT_START EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MATERIAL=[filament_type[initial_extruder]] CHAMBER=[chamber_temperature[initial_extruder]]",
-    "name": "Voron 0.4 nozzle",
-    "print_host": "Voron",
-    "printer_extruder_id": [
-        "1"
-    ],
-    "printer_extruder_variant": [
-        "Direct Drive Standard"
-    ],
-    "printer_settings_id": "Voron 0.4 nozzle",
-    "version": "2.3.2.60",
-    "support_air_filtration": "0",
-    "support_chamber_temp_control": "0"
+	"change_filament_gcode": "M600 TEMP=[nozzle_temperature[next_extruder]] SLOT=[next_extruder] MATERIAL=[filament_type[next_extruder]]",
+	"from": "User",
+	"inherits": "Voron Voron 2.4 350 0.4 nozzle",
+	"machine_start_gcode": "M104 S0 ; Stops OrcaSlicer from sending temp waits separately\nM140 S0\nPRINT_START EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MATERIAL=[filament_type[initial_extruder]] CHAMBER=[chamber_temperature[initial_extruder]]",
+	"manual_filament_change": "1",
+	"name": "Voron 0.4 nozzle",
+	"print_host": "Voron",
+	"printer_extruder_id": [
+		"1"
+	],
+	"printer_extruder_variant": [
+		"Direct Drive Standard"
+	],
+	"printer_settings_id": "Voron 0.4 nozzle",
+	"support_air_filtration": "0",
+	"support_chamber_temp_control": "0",
+	"version": "2.3.2.60"
 }
