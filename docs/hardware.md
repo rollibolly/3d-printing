@@ -4,7 +4,7 @@ Derived from the config on 2026-09-29; items marked **(?)** are guesses to confi
 
 | Part | Details |
 |---|---|
-| Frame | Voron 2.4, 350×350 build, Z max 340 |
+| Frame | Voron 2.4 (Formbot kit), 350×350 build, Z max 340 |
 | Host | Raspberry Pi CM4, Debian 13 (trixie), user `rollibolly` |
 | Mainboard | BTT Manta M8P v2 (STM32H723, CM4 on board), running as USB-CAN bridge (`can0`, 1 Mbit, gs_usb), uuid `5d91cd650d3f` |
 | Toolhead board | BTT EBB SB2209 (RP2040) over CAN, uuid `a03500b699cc` |

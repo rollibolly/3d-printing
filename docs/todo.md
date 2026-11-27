@@ -26,3 +26,28 @@
 ## Open
 - Add a chamber thermistor: define `[temperature_sensor chamber]`, set `variable_chamber_sensor: 'chamber'` in
   `_PRINT_VARS`; `HEAT_SOAK CHAMBER=<C>` then waits for the chamber instead of the timer.
+
+## Plan: BoxTurtle 4-colour filament changer (decided 2026-11-27, not bought yet)
+Goal is multi-colour only, so a BoxTurtle beats a StealthChanger: 2-tool StealthChanger ~€500-600 for 2 colours
+vs BoxTurtle ~€330-380 for 4. Stealthburner + CW2 + Dragon HF stay as they are (CW2 still extrudes; the box only
+feeds/retracts filament). A StealthChanger remains possible later (SB moves over as tool 0) if multi-material is wanted.
+
+Shopping list (Nov 2026 prices, check VAT/shipping before ordering):
+- Formbot BoxTurtle AFC kit (chosen 2026-11-27; the Voron is a Formbot kit too): US$219 on the Black Friday page
+  (US$229.44 regular), ships from China/US/Czech. Listing: https://formbot3d.com/products/armoredturtle-boxturtle-afc-kit-ams-mmu-style-automated-filament-changer-for-klipper-diy-3d-printers?VariantsId=11117
+  No printed parts. Formbot also sells the printed parts and an enclosure separately.
+  Kit BOM (from the listing photo): AFC-Lite board + 4x TMC2209, 4x NEMA14 pancake lane motors + 4 BMG gear kits,
+  4x N20 respool motors, 6x D2F-L + 5x D2HW-C201H switches, 4x WS2812 LED PCBs, 3010 5 V fan, 2020 frame,
+  MR63ZZ/MR148ZZ bearings, 8x 6x3 magnets (buffer), 22x ECAS04, 1 m each of 4x3 and 4x2 PTFE, PMMA panel,
+  data cable, fasteners/inserts. Listing says FilamATrix hardware is included, but no blade is on the BOM: check.
+- Printed parts: print ~1-1.5 kg ABS/ASA (€25-40), or buy Formbot's printed-parts set.
+- Extra 4x2 PTFE (2-3 m) for the box -> toolhead run: the kit's 1 m won't reach on a 350. €5-15.
+- 24 V power wiring to the AFC-Lite (from the printer PSU) and a USB route to the Pi.
+- Purge bucket + nozzle brush €5-10.
+- Optional: LDO enclosure kit €210-240, or West3D "Gold Edition" bundle (kit + enclosure + LEDs + BT-IO) ~€435.
+
+Setup steps once parts arrive:
+- Print + build the BoxTurtle; fit FilamATrix on the Stealthburner; mount the cutter pin at the edge of travel.
+- Power the AFC-Lite from 24 V (check PSU headroom); connect it to the Pi (USB or CAN).
+- Install the AFC Klipper add-on; configure lanes, cutter pin position/push distance, purge + brush wipe.
+- Orca: set flush volumes (old colour + leftover stub below the cut) / prime tower; keep M600 as manual fallback.
