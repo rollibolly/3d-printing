@@ -8,9 +8,9 @@ Derived from the config on 2026-09-29; items marked **(?)** are guesses to confi
 | Host | Raspberry Pi CM4, Debian 13 (trixie), user `rollibolly` |
 | Mainboard | BTT Manta M8P v2 (STM32H723, CM4 on board), running as USB-CAN bridge (`can0`, 1 Mbit, gs_usb), uuid `5d91cd650d3f` |
 | Toolhead board | BTT EBB SB2209 (RP2040) over CAN, uuid `a03500b699cc` |
-| Toolhead | Stealthburner **(?)**, extruder gear ratio 50:10 (Clockwork 2 **(?)**) |
-| Hotend | Phaetus Dragon HF **(?)**, PT100 via MAX31865 (2-wire), max 280 °C |
-| Probe | Nozzle probe on EBB gpio22 (Voron Tap **(?)**), probing at ≤150 °C |
+| Toolhead | Stealthburner, Clockwork 2 extruder (gear ratio 50:10) |
+| Hotend | Phaetus Dragon HF, PT100 via MAX31865 (2-wire), max 280 °C |
+| Probe | Nozzle probe on EBB gpio22 (Voron Tap), probing at ≤150 °C |
 | Endstops | X on toolhead (EBB gpio24), Y on PF3, Z = probe |
 | Motors | X/Y TMC2209 0.9 A, 4× Z TMC2209 0.8 A, 1.8° steppers, 16 microsteps |
 | Bed | Generic 3950 thermistor, max 115 °C |
