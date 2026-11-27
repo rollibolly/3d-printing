@@ -1,0 +1,56 @@
+# Multi-colour / multi-material prints (single extruder, manual swaps)
+
+The Voron has one extruder and no filament changer, so every colour change is a pause where you swap the spool
+by hand. Klipper does the work in `M600` (`config/macros/filament.cfg`): pause, park front-center at least 50mm up,
+unload, then a dialog in Mainsail/KlipperScreen with **Load** / **Purge more** / **Unload again** / **Resume print**.
+
+Good fits: different colour for the top/bottom layers, text or logos that stand up from a surface, banded prints.
+Bad fit: painted parts where colours alternate on the same layer — that's a swap on every layer.
+
+## One-time Orca setup (printer profile "Voron 0.4 nozzle")
+
+Printer settings → **Machine G-code**:
+
+| Field | Value |
+|---|---|
+| Change filament G-code | `M600 TEMP=[nozzle_temperature[next_extruder]] SLOT=[next_extruder] MATERIAL=[filament_type[next_extruder]]` |
+| Color Change G-code | `M600` (Orca's default) |
+| Pause G-code | `PAUSE` (already set) |
+
+Printer settings → **Multimaterial** → enable **Manual Filament Change**. Orca then skips the `T0`/`T1` commands
+(Klipper doesn't know them, a `T1` would stop the print with an error) and runs the Change filament G-code instead.
+
+Save the profile, then run `python scripts/export_orca.py` and commit the updated profile.
+
+## Same filament, different colour (e.g. top layers)
+
+1. Slice with one filament as usual.
+2. In the preview, drag the layer slider to the **first layer of the new colour**.
+3. Click the **+** next to the slider. This adds a colour change: `M600` runs before that layer.
+4. Add more colour changes for more bands if you like. Print.
+
+For "top couple of layers": choose the first top-surface layer (the preview shows top solid infill in its own
+colour). With the default 0.2mm layers and 5 top layers that's 1mm below the top. More top layers in the process
+settings give a thicker cap of the new colour.
+
+## Different filaments/materials (e.g. PLA body, PETG top)
+
+1. Add a second filament on the left (the **+** next to Filaments) and pick its profile.
+2. Either assign whole objects/parts to filament 2 (right-click the part → Change filament),
+   or in the preview: right-click the **+** on the layer slider → **Change filament** → Filament 2.
+3. Turn off **Prime tower** in the process settings (Others → Prime tower). `M600` purges by hand, and a tower would be
+   printed every layer up to the last change.
+4. Print. At the change the dialog shows e.g. `Next: filament 2, PETG, 240C`.
+   The old filament is unloaded at its own temperature; Load, Purge more and Resume use the new filament's.
+
+Mixing materials: they need to bond (PLA↔PETG barely does, ABS↔ASA does well), and the bed and chamber stay at the
+first filament's settings.
+
+## At the printer when it pauses
+
+1. Wait for the toolhead to park and unload, then pull the old filament out.
+2. Cut the new filament's end at an angle, push it into the extruder until it grabs and press **Load**.
+3. **Purge more** until the colour is clean (lighter after darker colours needs more).
+4. Take the purged strand away with tweezers, wipe the nozzle, then **Resume print**.
+
+Waiting longer than 10 minutes turns the nozzle off; Load or Resume heats it up again.
