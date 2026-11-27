@@ -1,5 +1,5 @@
 {
-	"change_filament_gcode": "M600 TEMP=[nozzle_temperature[next_extruder]] SLOT=[next_extruder] MATERIAL=[filament_type[next_extruder]]",
+	"change_filament_gcode": "FILAMENT_CHANGE TEMP=[nozzle_temperature[next_extruder]] SLOT=[next_extruder] MATERIAL=[filament_type[next_extruder]]",
 	"from": "User",
 	"inherits": "Voron Voron 2.4 350 0.4 nozzle",
 	"machine_start_gcode": "M104 S0 ; Stops OrcaSlicer from sending temp waits separately\nM140 S0\nPRINT_START EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MATERIAL=[filament_type[initial_extruder]] CHAMBER=[chamber_temperature[initial_extruder]]",
