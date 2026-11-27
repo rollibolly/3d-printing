@@ -1,7 +1,7 @@
 # Multi-colour / multi-material prints (single extruder, manual swaps)
 
 The Voron has one extruder and no filament changer, so every colour change is a pause where you swap the spool
-by hand. Klipper does the work in `M600` (`config/macros/filament.cfg`): pause, park front-center at least 50mm up,
+by hand. Klipper does the work in `FILAMENT_CHANGE` (alias `M600`, `config/macros/filament.cfg`): pause, park front-center at least 50mm up,
 unload, then a dialog in Mainsail/KlipperScreen with **Load** / **Purge more** / **Unload again** / **Resume print**.
 
 Good fits: different colour for the top/bottom layers, text or logos that stand up from a surface, banded prints.
@@ -13,9 +13,12 @@ Printer settings → **Machine G-code**:
 
 | Field | Value |
 |---|---|
-| Change filament G-code | `M600 TEMP=[nozzle_temperature[next_extruder]] SLOT=[next_extruder] MATERIAL=[filament_type[next_extruder]]` |
+| Change filament G-code | `FILAMENT_CHANGE TEMP=[nozzle_temperature[next_extruder]] SLOT=[next_extruder] MATERIAL=[filament_type[next_extruder]]` |
 | Color Change G-code | `M600` (Orca's default) |
 | Pause G-code | `PAUSE` (already set) |
+
+It must be `FILAMENT_CHANGE`, not `M600 TEMP=...`: Klipper reads parameters of classic M/G commands one
+letter at a time, so `M600 TEMP=220` arrives as garbage and the temperature change is lost.
 
 Printer settings → **Multimaterial** → enable **Manual Filament Change**. Orca then skips the `T0`/`T1` commands
 (Klipper doesn't know them, a `T1` would stop the print with an error) and runs the Change filament G-code instead.
@@ -52,9 +55,18 @@ first filament's settings.
 
 ## At the printer when it pauses
 
-1. Wait for the toolhead to park and unload, then pull the old filament out.
+1. Wait for the toolhead to park and unload (the tip is shaped in the heatbreak first, ~10 s), then pull the
+   old filament out. If the tip has a blob or a string broke off, see Troubleshooting.
 2. Cut the new filament's end at an angle, push it into the extruder until it grabs and press **Load**.
 3. **Purge more** until the colour is clean (lighter after darker colours needs more).
 4. Take the purged strand away with tweezers, wipe the nozzle, then **Resume print**.
 
 Waiting longer than 10 minutes turns the nozzle off; Load or Resume heats it up again.
+
+## Troubleshooting
+
+**Nothing comes out after Load** (2026-11-27): a blob of the old filament broke off in the short PTFE tube between
+the Clockwork 2 and the hotend. Heat to the old filament's temperature, open the extruder latch, pull the new
+filament out and push the blob down through the hotend (or remove the tube and push it out). The unload now forms
+the tip with cooling moves to prevent this; if tips still come out bulbous or stringy, tune `tip_cooling_position`
+and `tip_cooling_length` in `_FILAMENT_VARS`.
