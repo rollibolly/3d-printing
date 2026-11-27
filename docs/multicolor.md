@@ -24,10 +24,14 @@ Save the profile, then run `python scripts/export_orca.py` and commit the update
 
 ## Same filament, different colour (e.g. top layers)
 
-1. Slice with one filament as usual.
-2. In the preview, drag the layer slider to the **first layer of the new colour**.
-3. Click the **+** next to the slider. This adds a colour change: `M600` runs before that layer.
-4. Add more colour changes for more bands if you like. Print.
+With only one filament in the project Orca has no "Add color change" on the layer slider (clicking the ⊕ on
+the handle does nothing; right-click offers only Add pause / Add custom G-code / Jump to layer). Two ways:
+
+- **Quick:** drag the slider to the **first layer of the new colour**, right-click the ⊕ → **Add custom G-code** →
+  `M600`. Slice and check that `M600` follows `;LAYER_CHANGE` on that layer. The preview stays one colour.
+- **With preview colours:** add a second filament with the new colour (same filament profile is fine), then
+  right-click the ⊕ → **Change filament** → Filament 2, and turn off the prime tower (see below). Needs the
+  one-time setup above.
 
 For "top couple of layers": choose the first top-surface layer (the preview shows top solid infill in its own
 colour). With the default 0.2mm layers and 5 top layers that's 1mm below the top. More top layers in the process
