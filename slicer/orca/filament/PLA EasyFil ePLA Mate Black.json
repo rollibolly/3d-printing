@@ -1,6 +1,6 @@
 {
 	"filament_start_gcode": [
-		"; Per-filament Z offset: less squish, easier release. PRINT_START/PRINT_END reset it.\nSET_GCODE_OFFSET Z=0.03 MOVE=1"
+		"; Per-filament Z offset: less squish, easier release. PRINT_START/PRINT_END reset it.\nSET_GCODE_OFFSET Z=0.05 MOVE=1"
 	],
 	"enable_pressure_advance": [
 		"1"
@@ -30,7 +30,7 @@
 		"240"
 	],
 	"nozzle_temperature_initial_layer": [
-		"240"
+		"220"
 	],
 	"pressure_advance": [
 		"0.04"

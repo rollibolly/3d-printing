@@ -1,6 +1,6 @@
 {
 	"filament_start_gcode": [
-		"; Per-filament Z offset: less squish, easier release. PRINT_START/PRINT_END reset it.\nSET_GCODE_OFFSET Z=0.03 MOVE=1"
+		"; Per-filament Z offset: less squish, easier release. PRINT_START/PRINT_END reset it.\nSET_GCODE_OFFSET Z=0.05 MOVE=1"
 	],
 	"enable_pressure_advance": [
 		"1"
@@ -27,7 +27,7 @@
 	"inherits": "Generic PLA template @Voron Voron 2.4 350 0.4 nozzle",
 	"name": "PLA EasyFil ePLA Bright Orange",
 	"nozzle_temperature_initial_layer": [
-		"230"
+		"220"
 	],
 	"pressure_advance": [
 		"0.04"
