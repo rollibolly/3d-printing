@@ -1,7 +1,4 @@
 {
-	"filament_start_gcode": [
-		"; Per-filament Z offset: less squish, easier release. PRINT_START/PRINT_END reset it.\nSET_GCODE_OFFSET Z=0.05 MOVE=1"
-	],
 	"enable_pressure_advance": [
 		"1"
 	],
