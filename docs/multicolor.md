@@ -72,8 +72,14 @@ Then continue with the steps above.
 
 - Ignored while paused, idle or during Load/Unload: the change's own unload empties the sensor and must not
   start a second change. Klipper's built-in `pause_on_runout` is off for the same reason.
-- **Resume print** refuses while the sensor reads empty (Mainsail's `runout_sensor` check), and `PRINT_START`
-  stops with an error if no filament is loaded.
+- **Resume print** refuses while the sensor reads empty: the dialog's button redraws the dialog with a note,
+  any other Resume button gets an error (`_FILAMENT_RESUME` / `_FILAMENT_RESUME_HOOK`). `PRINT_START` stops with
+  an error if no filament is loaded.
+- KlipperScreen (v0.4.7-126) quirks, found in the 2026-12-18 runout test: a popup (`RESPOND` echo or error) that
+  arrives while the filament change dialog is open lands behind it and freezes the screen, so every message during
+  a change is `RESPOND TYPE=command` (Mainsail console only); and only one line of dialog text is shown.
+  Mainsail's own `runout_sensor` check is not used because it shows an error and a dialog at once. If the screen
+  freezes anyway: `sudo systemctl restart KlipperScreen` (or Mainsail → power menu); Klipper and the print keep going.
 - On/off switch: KlipperScreen → **Sensor / Extrude** (Filament menu, or the print menu), or
   `SET_FILAMENT_SENSOR SENSOR=runout ENABLE=0`. Off skips all of the above, e.g. for a spool you know will run
   out at the very end. Klipper turns it back on at every restart.
