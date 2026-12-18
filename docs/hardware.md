@@ -12,7 +12,7 @@ Derived from the config on 2026-09-29; items marked **(?)** are guesses to confi
 | Hotend | Phaetus Dragon HF, PT100 via MAX31865 (2-wire), max 280 °C |
 | Probe | Nozzle probe on EBB gpio22 (Voron Tap), probing at ≤150 °C |
 | Endstops | X on toolhead (EBB gpio24), Y on PF3, Z = probe |
-| Filament sensor | Stealthburner runout switch (Formbot kit, microswitch) on the EBB Probe connector, gpio21 |
+| Filament sensor | Stealthburner runout switch (Formbot kit, microswitch) above the CW2, on the EBB Probe connector (GPIO21 · GND · GPIO22 · 5V · GND: shares it with Tap), `^EBBCan:gpio21`, reads detected when loaded (tested 2026-12-18) |
 | Motors | X/Y TMC2209 0.9 A, 4× Z TMC2209 0.8 A, 1.8° steppers, 16 microsteps |
 | Bed | Generic 3950 thermistor, max 115 °C |
 | Accelerometer | ADXL345 on the EBB |

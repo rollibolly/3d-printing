@@ -23,6 +23,12 @@
 - can-init.service on the Pi re-runs whenever can0 reappears (host/etc/systemd/system/can-init.service).
 - PRINT_END parks 50mm above the bed (or 10mm above a taller print).
 
+## Done (2026-12-18 filament sensor)
+- Stealthburner runout sensor on EBB gpio21 (`[filament_switch_sensor runout]`, hardware/toolhead.cfg). Pin from BTT's
+  SB2209 RP2040 build guide p.18 (Probe connector) in the local build docs `E:\3D\VORON\EBB\`; pulled out/in to
+  confirm polarity. Runout while printing -> `FILAMENT_CHANGE`; RESUME and PRINT_START check for filament.
+- KlipperScreen: **Sensor / Extrude** entry (the Extrude panel has the sensor's on/off switch). Details: docs/multicolor.md.
+
 ## Open
 - Add a chamber thermistor: define `[temperature_sensor chamber]`, set `variable_chamber_sensor: 'chamber'` in
   `_PRINT_VARS`; `HEAT_SOAK CHAMBER=<C>` then waits for the chamber instead of the timer.
@@ -50,4 +56,6 @@ Setup steps once parts arrive:
 - Print + build the BoxTurtle; fit FilamATrix on the Stealthburner; mount the cutter pin at the edge of travel.
 - Power the AFC-Lite from 24 V (check PSU headroom); connect it to the Pi (USB or CAN).
 - Install the AFC Klipper add-on; configure lanes, cutter pin position/push distance, purge + brush wipe.
+- The toolhead runout sensor (gpio21) can become AFC's toolhead filament sensor; drop `[filament_switch_sensor runout]`
+  and the runout hooks (`_FILAMENT_RUNOUT`, `runout_sensor` in `_CLIENT_VARIABLE`, the PRINT_START check) then.
 - Orca: set flush volumes (old colour + leftover stub below the cut) / prime tower; keep M600 as manual fallback.

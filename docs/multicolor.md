@@ -63,6 +63,21 @@ first filament's settings.
 
 Waiting longer than 10 minutes turns the nozzle off; Load or Resume heats it up again.
 
+## Filament runout sensor
+
+The red Stealthburner sensor above the extruder (`[filament_switch_sensor runout]`, see `docs/hardware.md`) ends
+up in the same flow: if it runs empty **while printing**, `_FILAMENT_RUNOUT` calls `FILAMENT_CHANGE`, which pauses,
+parks, unloads the leftover stub (still held by the CW2 gears, the sensor sits above them) and shows the dialog.
+Then continue with the steps above.
+
+- Ignored while paused, idle or during Load/Unload: the change's own unload empties the sensor and must not
+  start a second change. Klipper's built-in `pause_on_runout` is off for the same reason.
+- **Resume print** refuses while the sensor reads empty (Mainsail's `runout_sensor` check), and `PRINT_START`
+  stops with an error if no filament is loaded.
+- On/off switch: KlipperScreen → **Sensor / Extrude** (Filament menu, or the print menu), or
+  `SET_FILAMENT_SENSOR SENSOR=runout ENABLE=0`. Off skips all of the above, e.g. for a spool you know will run
+  out at the very end. Klipper turns it back on at every restart.
+
 ## Troubleshooting
 
 **Nothing comes out after Load** (2026-11-27): a blob of the old filament broke off in the short PTFE tube between
